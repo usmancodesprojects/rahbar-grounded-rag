@@ -47,6 +47,11 @@ class Settings:
     redis_url: str = ""
     log_level: str = "INFO"
 
+    # RAGOps (traces, release label, deterministic generation)
+    trace_path: str = ""             # TRACE_PATH: also append traces to this file
+    release: str = "baseline"        # RELEASE: label shown in every trace
+    llm_seed: int = 0                # LLM_SEED: fixed so repeated runs are comparable
+
 
 def get_settings() -> Settings:
     return Settings(
@@ -67,4 +72,7 @@ def get_settings() -> Settings:
         cache_threshold=_float("CACHE_THRESHOLD", 0.92),
         redis_url=os.environ.get("REDIS_URL", ""),
         log_level=os.environ.get("LOG_LEVEL", "INFO"),
+        trace_path=os.environ.get("TRACE_PATH", ""),
+        release=os.environ.get("RELEASE", "baseline"),
+        llm_seed=_int("LLM_SEED", 0),
     )

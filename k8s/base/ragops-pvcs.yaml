@@ -1,0 +1,25 @@
+apiVersion: "v1"
+kind: PersistentVolumeClaim
+metadata:
+  name: lake-data
+  annotations:
+    ragops/purpose: "data lake, quarantine, archived versions, ingestion manifest and reports"
+spec:
+  accessModes:
+    - "ReadWriteOnce"
+  resources:
+    requests:
+      storage: "2Gi"
+---
+apiVersion: "v1"
+kind: PersistentVolumeClaim
+metadata:
+  name: results-data
+  annotations:
+    ragops/purpose: "trace log (traces/) and evaluation results (eval/)"
+spec:
+  accessModes:
+    - "ReadWriteOnce"
+  resources:
+    requests:
+      storage: "1Gi"

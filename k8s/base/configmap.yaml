@@ -21,3 +21,10 @@ data:
   LLM_TIMEOUT: "75"
   REDIS_URL: "redis://redis:6379/0"
   LOG_LEVEL: "INFO"
+  # RAGOps layer
+  DATA_DIR: "/data"
+  EMBED_BACKEND: "ollama"
+  NEAR_DUPLICATE_COSINE: "0.96"
+  TRACE_PATH: "/results/traces/traces.jsonl"
+  RELEASE: "baseline"
+  LLM_SEED: "42"

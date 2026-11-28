@@ -29,3 +29,5 @@ venv/
 
 .coverage
 fixture-results.json
+ragops-update.tgz
+eval/results/embedding-cache.json

@@ -1,0 +1,59 @@
+# Part B suite as a Kubernetes Job. Exit status 0 = gate passed (or baseline recorded), 1 = gate failed.
+#   kubectl -n rahbar delete job eval-baseline --ignore-not-found
+#   kubectl apply -f k8s/eval-job.yaml
+#   kubectl -n rahbar logs -f job/eval-baseline
+# Thresholds come from ConfigMap rahbar-gate (edit it and re-run; no image rebuild).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eval-baseline
+  namespace: rahbar
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 5400
+  template:
+    metadata:
+      labels: {app: eval}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: eval
+          image: rahbar-eval:dev
+          imagePullPolicy: IfNotPresent
+          command: ["python", "eval/job_entry.py"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          env:
+            - {name: MODE, value: "baseline"}
+            - {name: LABEL, value: "baseline"}
+            - {name: API_URL, value: "http://api:8000"}
+            - {name: BATCHES, value: "A"}
+            - {name: GOLDEN_VERSIONS, value: "v1"}
+            - name: OLLAMA_URL
+              valueFrom: {configMapKeyRef: {name: rahbar-config, key: OLLAMA_URL}}
+            - name: EMBED_MODEL
+              valueFrom: {configMapKeyRef: {name: rahbar-config, key: EMBED_MODEL}}
+            - name: JUDGE_MODEL
+              valueFrom: {configMapKeyRef: {name: rahbar-config, key: LLM_MODEL}}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 256Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: results, mountPath: /results}
+            - {name: gate, mountPath: /config, readOnly: true}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+        - name: results
+          persistentVolumeClaim: {claimName: results-data}
+        - name: gate
+          configMap: {name: rahbar-gate}

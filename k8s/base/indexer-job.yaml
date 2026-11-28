@@ -31,6 +31,7 @@ spec:
               drop:
                 - ALL
           image: "rahbar-indexer:dev"
+          command: ["python", "-m", "pipeline.ingest", "run"]
           envFrom:
             - configMapRef:
                 name: "rahbar-config"
@@ -50,10 +51,15 @@ spec:
             - name: "corpus"
               mountPath: "/corpus"
               readOnly: true
+            - name: "lake"
+              mountPath: "/data"
       volumes:
         - name: "tmp"
           emptyDir: {}
         - name: "corpus"
           persistentVolumeClaim:
             claimName: "corpus-data"
+        - name: "lake"
+          persistentVolumeClaim:
+            claimName: "lake-data"
   suspend: true

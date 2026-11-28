@@ -77,3 +77,16 @@ The screenshot below shows the Ingress-hosted chat using the CI fixture corpus.
 ![RAHBAR chat with a cited fixture answer](docs/evidence/fixture-chat.jpg)
 
 The source documents are fetched through `corpus/fetch.py` and fingerprinted in [the corpus manifest](corpus/MANIFEST.md). See [architecture](docs/ARCHITECTURE.md), [pipeline](docs/PIPELINE.md), [failure experiments](docs/FAILURE-ANALYSIS.md), and [deployment evidence](docs/evidence/README.md).
+
+## RAGOps layer (Assignment 03)
+
+| Part | Command | Files |
+| --- | --- | --- |
+| A verify and update | `kubectl create job --from=cronjob/reindex ingest-N` | `indexer/pipeline/verify.py`, `ingest.py`, `corpus/batch_b/` |
+| B suite | `python eval/suite.py --api URL --ollama URL --label baseline` or `kubectl apply -f k8s/eval-job.yaml` | `eval/suite.py`, `eval/golden.jsonl` |
+| C gate | `python eval/gate.py --candidate C.json --baseline B.json` | `eval/gate.py`, `eval/gate.yaml`, `k8s/candidate.yaml` |
+| D traces | `python ragops/trace_tool.py ID`, `python ragops/trace_metrics.py --last 2h` | `api/app/tracing.py`, `ragops/` |
+| E coverage | `python eval/coverage.py --ollama URL --versions v1,v2` | `eval/coverage.py`, `eval/live_queries.jsonl` |
+| F Kubernetes | see `k8s/README.md` | `k8s/` |
+
+Full step-by-step: [docs/RAGOPS-RUNBOOK.md](docs/RAGOPS-RUNBOOK.md).

@@ -97,6 +97,9 @@ spec:
         - podSelector:
             matchLabels:
               app: "ui"
+        - podSelector:
+            matchLabels:
+              app: "eval"
       ports:
         - port: 8000
           protocol: "TCP"
@@ -178,6 +181,31 @@ spec:
         - podSelector:
             matchLabels:
               app: "chroma"
+      ports:
+        - port: 8000
+          protocol: "TCP"
+    - to:
+        - ipBlock:
+            cidr: "192.168.49.1/32"
+      ports:
+        - port: 11434
+          protocol: "TCP"
+---
+apiVersion: "networking.k8s.io/v1"
+kind: NetworkPolicy
+metadata:
+  name: eval
+spec:
+  podSelector:
+    matchLabels:
+      app: "eval"
+  policyTypes:
+    - "Egress"
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: "api"
       ports:
         - port: 8000
           protocol: "TCP"
