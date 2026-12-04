@@ -1,6 +1,7 @@
-"""Publish a complete immutable index through one metadata pointer."""
+"""Chroma access. ``CHROMA_PATH`` selects an in-process local store (tests, laptops)."""
 from __future__ import annotations
 
+import os
 from typing import Any
 from uuid import uuid4
 
@@ -10,6 +11,10 @@ from .models import Chunk
 
 def get_client(settings: IndexerSettings) -> Any:
     import chromadb
+
+    path = os.environ.get("CHROMA_PATH")
+    if path:
+        return chromadb.PersistentClient(path=path)
     from chromadb.config import Settings as ChromaSettings
 
     return chromadb.HttpClient(host=settings.chroma_host, port=settings.chroma_port,

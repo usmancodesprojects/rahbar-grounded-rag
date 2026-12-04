@@ -10,6 +10,8 @@ resources:
   - "chroma-statefulset.yaml"
   - "redis.yaml"
   - "corpus-pvc.yaml"
+  - "ragops-pvcs.yaml"
+  - "gate-configmap.yaml"
   - "indexer-job.yaml"
   - "reindex-cronjob.yaml"
   - "services.yaml"

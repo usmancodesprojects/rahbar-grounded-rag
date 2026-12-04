@@ -1,0 +1,15 @@
+apiVersion: "v1"
+kind: ConfigMap
+metadata:
+  name: rahbar-gate
+  annotations:
+    ragops/source: "eval/gate.yaml"
+data:
+  gate.yaml: |
+    recall5_max_drop: 0.02
+    mrr_max_drop: 0.05
+    faithfulness_min: 0.95
+    citation_validity_min: 0.95
+    abstention_min_vs_baseline: 0.0
+    false_abstention_max_rise: 0.10
+    p95_latency_max_ms: 30000

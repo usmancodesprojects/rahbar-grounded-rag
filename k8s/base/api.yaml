@@ -7,10 +7,12 @@ spec:
   selector:
     matchLabels:
       app: "api"
+      track: "stable"
   template:
     metadata:
       labels:
         app: "api"
+        track: "stable"
     spec:
       serviceAccountName: api
       automountServiceAccountToken: false
@@ -50,6 +52,8 @@ spec:
           volumeMounts:
             - name: "tmp"
               mountPath: "/tmp"
+            - name: "results"
+              mountPath: "/results"
           startupProbe:
             httpGet:
               path: "/healthz"
@@ -81,6 +85,9 @@ spec:
       volumes:
         - name: "tmp"
           emptyDir: {}
+        - name: "results"
+          persistentVolumeClaim:
+            claimName: "results-data"
       terminationGracePeriodSeconds: 190
   strategy:
     type: RollingUpdate

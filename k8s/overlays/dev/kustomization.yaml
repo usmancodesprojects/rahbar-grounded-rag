@@ -2,3 +2,23 @@ apiVersion: "kustomize.config.k8s.io/v1beta1"
 kind: "Kustomization"
 resources:
   - "../../base"
+# kind on Docker Desktop (Windows): the host (Ollama) is 192.168.65.254, not the minikube default.
+patches:
+  - target: {kind: ConfigMap, name: rahbar-config}
+    patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: rahbar-config
+      data:
+        OLLAMA_URL: "http://192.168.65.254:11434"
+        CHROMA_COLLECTION: "rahbar-real"
+  - target: {kind: NetworkPolicy, name: api}
+    patch: |-
+      - {op: replace, path: /spec/egress/2/to/0/ipBlock/cidr, value: "192.168.65.254/32"}
+  - target: {kind: NetworkPolicy, name: indexer}
+    patch: |-
+      - {op: replace, path: /spec/egress/1/to/0/ipBlock/cidr, value: "192.168.65.254/32"}
+  - target: {kind: NetworkPolicy, name: eval}
+    patch: |-
+      - {op: replace, path: /spec/egress/1/to/0/ipBlock/cidr, value: "192.168.65.254/32"}

@@ -1,0 +1,38 @@
+{
+ "paraphrase": [
+  ["What CGPA do I need to avoid an academic warning?", "Below which cumulative GPA does a student receive a warning?"],
+  ["Can I take a course before passing its prerequisite?", "Is it allowed to enrol in a class when the prior course is not yet passed?"],
+  ["Is the tuition fee refunded if I withdraw from a course?", "Do I get my money back when I drop a class?"],
+  ["The summer semester lasts eight weeks.", "A summer term runs for 8 weeks."],
+  ["Students must maintain 100% attendance in lectures and labs.", "Full attendance is required in all lectures and laboratory sessions."],
+  ["A student with a warning cannot register without approval of the Head of Department.", "Registration for the next semester needs the HoD's permission if the student is on warning."],
+  ["The admission fee is payable once at the time of admission.", "Students pay the admission fee a single time when they are admitted."],
+  ["Credit cannot be transferred for a course with a grade below C.", "A course graded lower than C is not eligible for credit transfer."],
+  ["The library is open until nine in the evening on weekdays.", "On weekdays the library closes at 9:00 pm."],
+  ["Students found cheating will receive an F grade.", "An F is awarded to any student caught copying in an examination."],
+  ["The Rector's List includes students with an SGPA of 4.00.", "Undergraduates who score a 4.00 semester GPA appear on the Rector's List."],
+  ["Faculty cannot hold the sole management role of a start-up.", "A faculty member may not be the only person managing a start-up company."],
+  ["Late registration after the second week costs Rs. 5,000.", "Registering after week two of classes carries a Rs. 5,000 fee."],
+  ["The security deposit is refundable when the degree is completed.", "Students get the security deposit back at the end of their degree."],
+  ["Grade W appears on the transcript but does not affect the CGPA.", "A withdrawn course shows W on the transcript and leaves the CGPA unchanged."],
+  ["Final examinations begin in the middle of December.", "The end-of-semester exams start around mid December."]
+ ],
+ "unrelated": [
+  ["What CGPA do I need to avoid an academic warning?", "The cafeteria serves breakfast from seven to nine."],
+  ["The summer semester lasts eight weeks.", "Faculty must publish a journal paper with a DOI."],
+  ["The admission fee is payable once at the time of admission.", "A student found guilty of plagiarism may receive a zero."],
+  ["The library is open until nine in the evening on weekdays.", "Tuition is refunded according to HEC guidelines."],
+  ["Students must maintain 100% attendance in lectures and labs.", "The security deposit is Rs. 20,000."],
+  ["Grade W appears on the transcript.", "Buses run on three routes across the city."],
+  ["Faculty cannot hold the sole management role of a start-up.", "The final year project credits are not transferable."],
+  ["Credit cannot be transferred for a course with a grade below C.", "The hostel mess serves dinner at half past seven."],
+  ["The Rector's List includes students with an SGPA of 4.00.", "Winter break starts at the end of December."],
+  ["Late registration costs Rs. 5,000.", "Mobile phones must be switched off in the examination hall."],
+  ["Is the tuition fee refunded if I withdraw from a course?", "Medals are awarded to the top three graduates."],
+  ["A student with a warning cannot register without approval.", "The annual report lists the number of PhD faculty."],
+  ["Students found cheating will receive an F grade.", "Applicants must pay the Rs. 3,000 admission test fee."],
+  ["Final examinations begin in the middle of December.", "The medium of instruction is English."],
+  ["Can I take a course before passing its prerequisite?", "Campus gym timings are listed on the notice board."],
+  ["The security deposit is refundable when the degree is completed.", "Course instructors announce quiz dates in class."]
+ ]
+}

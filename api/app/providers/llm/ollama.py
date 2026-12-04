@@ -7,6 +7,7 @@ import httpx
 from ...config import Settings
 from ...routes.metrics import record_tokens
 from ...schemas import Answer, Citation, Passage
+from ... import tracing
 from .prompt import prompt_excerpt
 
 
@@ -80,11 +81,14 @@ class OllamaProvider:
                 "question": question,
             }, ensure_ascii=False)},
         ]
+        options = {"temperature": self.settings.temperature, "num_predict": 125,
+                   "seed": self.settings.llm_seed}
+        tracing.note_prompt(messages, options)
         response = httpx.post(
             f"{self.settings.ollama_url.rstrip('/')}/api/chat",
             json={"model": self.settings.llm_model, "stream": False,
                   "format": selection_schema(list(candidates)),
-                  "options": {"temperature": self.settings.temperature, "num_predict": 125},
+                  "options": options,
                   "messages": messages},
             timeout=httpx.Timeout(self.settings.llm_timeout, connect=5),
         )

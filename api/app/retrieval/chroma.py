@@ -37,6 +37,7 @@ class ChromaRetriever:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.client: Any = None
+        self.last_pointer: dict[str, Any] = {}
 
     def snapshot(self) -> Any:
         if self.client is None:
@@ -54,6 +55,8 @@ class ChromaRetriever:
             collection = self.client.get_collection(metadata["active_collection"],
                                                     embedding_function=None)
             metadata = collection.metadata or {}
+        self.last_pointer = {"collection": getattr(collection, "name", None),
+                             "generation": (pointer.metadata or {}).get("generation")}
         actual = metadata.get("embed_model")
         if actual != self.settings.embed_model:
             log.warning("embedding pin mismatch", extra={"index_model": actual,
@@ -82,7 +85,8 @@ class ChromaRetriever:
                                 n_results=k, include=["documents", "metadatas", "distances"])
         return [
             Passage(chunk_id=key, text=text, source=meta["source"], section=meta["section"],
-                    page=meta["page"], score=1 - distance)
+                    page=meta["page"], score=1 - distance, doc_id=meta.get("doc_id"),
+                    doc_version=meta.get("doc_version"), superseded=meta.get("superseded"))
             for key, text, meta, distance in zip(
                 hits["ids"][0], hits["documents"][0], hits["metadatas"][0], hits["distances"][0],
                 strict=True

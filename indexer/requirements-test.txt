@@ -1,0 +1,5 @@
+# Test-only: tests/test_ingest.py needs the full chromadb package (PersistentClient).
+# It cannot share a venv with chromadb-client because both provide the chromadb module.
+-r requirements-base.txt
+chromadb==1.0.12
+pytest==8.3.5

@@ -1,0 +1,44 @@
+{"query": "how much cgpa should i have so i dont get a warning", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "whats the minimum gpa to avoid probation as a bs student", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "do i need to clear the prereq before taking the next course", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how many semesters are there in one year", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what cgpa do i need to graduate", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "can credits from another university be transferred if i got a C-", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "if i drop a course will the money be returned", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how long is the summer term", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what grade will show on my transcript if i withdraw", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what does rule 1.21 say", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what does clause 3.14 mean", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "last date to withdraw from a summer course in 2026", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "was a summer course refundable in the 2023 rules", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how much is the admission fee", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what is the fee refund if i leave in the second week", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how much is the tuition per credit hour for bs", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what is the minimum cgpa for ms students to avoid warning", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what happens after three warnings", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how many points is an A- worth", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how many points does a B+ get", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "can a faculty member start a company and get lighter teaching load", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "does the university give money to faculty start-ups", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what research paper do faculty need to start a startup", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "can a professor be the only manager of their own startup", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "is there a hostel visiting time rule for guests at night", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how much do i pay to replace a lost hostel key", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what is the fee if i register late after week two", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what is the security deposit and when do i get it back", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "where can i find the rules on repeating a failed course", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "how are CGPA and SGPA calculated", "in_domain": true, "expected_covered": true, "topic": "covered"}
+{"query": "what is the punishment if i copy my assignment from the internet", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "plagiarism"}
+{"query": "how is academic dishonesty handled by the teacher", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "plagiarism"}
+{"query": "how much attendance do i need to be allowed in the final exam", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "attendance"}
+{"query": "i missed many classes because i was ill, will i still be allowed to sit the paper", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "attendance"}
+{"query": "how do i get my name on the rectors list", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "honours"}
+{"query": "which cgpa gets you a gold medal at graduation", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "medals"}
+{"query": "how many courses can i repeat in summer", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "summer repeat"}
+{"query": "are shorts allowed on campus", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "dress code"}
+{"query": "is there a day care for kids of students", "in_domain": false, "expected_covered": false, "closed_in_v2": true, "topic": "day care"}
+{"query": "what are the library borrowing limits for undergraduates", "in_domain": false, "expected_covered": false, "closed_in_v2": false, "topic": "library"}
+{"query": "how much is the bus pass for a semester", "in_domain": false, "expected_covered": false, "closed_in_v2": false, "topic": "transport"}
+{"query": "what gpa do i need to keep the merit scholarship", "in_domain": false, "expected_covered": false, "closed_in_v2": false, "topic": "scholarships"}
+{"query": "does the university help students find internships", "in_domain": false, "expected_covered": false, "closed_in_v2": false, "topic": "internships"}
+{"query": "what sports facilities does the campus have", "in_domain": false, "expected_covered": false, "closed_in_v2": false, "topic": "sports"}
