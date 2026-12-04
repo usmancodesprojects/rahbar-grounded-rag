@@ -1,0 +1,8 @@
+# Indexer dependencies shared with the test venv (no Chroma client: see requirements-test.txt).
+httpx==0.28.1
+pyyaml==6.0.2
+# Extraction. OCR also needs system packages in your Dockerfile: tesseract-ocr, poppler-utils.
+pypdfium2==5.15.1
+pytesseract==0.3.13
+
+beautifulsoup4==4.13.4

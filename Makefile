@@ -22,10 +22,13 @@ install: ## create .venv and install the api, indexer and tool dependencies
 	$(PY) -m venv $(VENV)
 	$(BIN)/pip install -q --upgrade pip
 	$(BIN)/pip install -q -r api/requirements-dev.txt -r indexer/requirements-dev.txt
+	$(PY) -m venv $(VENV)-indexer
+	$(abspath $(VENV))-indexer/bin/pip install -q --upgrade pip
+	$(abspath $(VENV))-indexer/bin/pip install -q -r indexer/requirements-test.txt
 
 test: ## run the api and indexer tests (stubs only: no cluster, no model, no network)
 	cd api && $(BIN)/pytest -q --cov=app --cov-report=term-missing --cov-fail-under=60
-	cd indexer && $(BIN)/pytest -q
+	cd indexer && $(abspath $(VENV))-indexer/bin/pytest -q
 
 lint: ## ruff and mypy over everything in Python
 	$(BIN)/ruff check --config api/pyproject.toml --select E4,E7,E9,F api indexer eval corpus
